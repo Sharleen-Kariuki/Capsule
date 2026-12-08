@@ -1,7 +1,5 @@
-// Includes an interactive Quick-Ask bar that hands prompts straight to /chat. live counts from mockApi.ts, the 3 pillar workflow overview, featured verified records and a community coverage overview.
-
 import { useEffect, useState } from "react";
-import type { FormEvent } from "react";
+import type { CSSProperties, FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowRight,
@@ -20,6 +18,18 @@ import {
   getDiscussions,
 } from "../../services/mockApi";
 import type { CulturalArticle } from "../../types/capsule";
+import { useCardSpotlight, useParallax } from "../../../hooks/useMotionPrimitives";
+import { HeritageWebGLCanvas } from "../../components/effects/HeritageWebCanvas";
+import { EmberParticleField } from "../../components/effects/EmberParticleField";
+import { Magnetic } from "../../components/effects/Magnetic";
+import {
+  KineticHeadline,
+  KineticMarquee,
+} from "../../components/effects/KineticText";
+import {
+  AnimatedCounter,
+  ScrollReveal,
+} from "../../components/effects/ScrollReveal";
 import "./HomePage.css";
 
 const QUICK_PROMPTS = [
@@ -30,6 +40,8 @@ const QUICK_PROMPTS = [
 
 export function HomePage() {
   const navigate = useNavigate();
+  const parallaxRef = useParallax(0.22);
+  const handleSpotlight = useCardSpotlight();
 
   const [question, setQuestion] = useState<string>("");
   const [featuredArticles, setFeaturedArticles] = useState<CulturalArticle[]>(
@@ -62,17 +74,51 @@ export function HomePage() {
 
   return (
     <main className="home-page">
-      {/* Hero */}
-      <section className="home-hero">
+      {/* Multi-Plane Interactive Hero */}
+      <section className="home-hero hero-stage">
+        <HeritageWebGLCanvas />
+        <EmberParticleField />
+
+        {/* Parallax Geometric Heritage Crest with Fluid Distortion */}
+        <div ref={parallaxRef} className="hero-parallax-layer" aria-hidden="true">
+          <svg
+            className="heritage-crest-svg"
+            viewBox="0 0 600 600"
+            fill="none"
+          >
+            <circle
+              cx="300"
+              cy="300"
+              r="260"
+              stroke="var(--color-primary)"
+              strokeWidth="1.2"
+              strokeDasharray="6 10"
+            />
+            <circle
+              cx="300"
+              cy="300"
+              r="195"
+              stroke="var(--color-accent)"
+              strokeWidth="1.2"
+            />
+            <polygon
+              points="300,65 510,300 300,535 90,300"
+              stroke="var(--color-primary)"
+              strokeWidth="1"
+            />
+          </svg>
+        </div>
+
         <div className="home-container home-hero-inner">
-          <span className="home-eyebrow">
+          <span className="home-eyebrow fluid-surface">
             <Compass size={14} />
             Kenyan Indigenous Heritage Platform
           </span>
 
-          <h1 className="home-hero-title">
-            Preserve, question, and explore Bantu cultural heritage.
-          </h1>
+          <KineticHeadline
+            text="Preserve, question, and explore Bantu cultural heritage."
+            className="home-hero-title"
+          />
 
           <p className="home-hero-subtitle">
             Capsule pairs a community-curated cultural archive with grounded
@@ -88,64 +134,82 @@ export function HomePage() {
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
             />
-            <button type="submit" className="btn btn-primary">
-              <Sparkles size={16} />
-              Ask Capsule
-            </button>
+            <Magnetic>
+              <button type="submit" className="btn btn-primary">
+                <Sparkles size={16} />
+                Ask Capsule
+              </button>
+            </Magnetic>
           </form>
 
           <div className="home-quick-prompts" aria-label="Sample questions">
             {QUICK_PROMPTS.map((prompt) => (
-              <button
-                key={prompt}
-                type="button"
-                className="home-prompt-pill"
-                onClick={() => launchChat(prompt)}
-              >
-                {prompt}
-              </button>
+              <Magnetic key={prompt} strength={0.18}>
+                <button
+                  type="button"
+                  className="home-prompt-pill"
+                  onClick={() => launchChat(prompt)}
+                >
+                  {prompt}
+                </button>
+              </Magnetic>
             ))}
           </div>
 
           <div className="home-hero-actions">
-            <Link to="/explore" className="home-btn-secondary">
-              <BookOpen size={16} />
-              Browse Cultural Archive
-            </Link>
-            <Link to="/discussions" className="home-btn-secondary">
-              <Users size={16} />
-              Join Community Discussions
-            </Link>
+            <Magnetic strength={0.2}>
+              <Link to="/explore" className="home-btn-secondary">
+                <BookOpen size={16} />
+                Browse Cultural Archive
+              </Link>
+            </Magnetic>
+            <Magnetic strength={0.2}>
+              <Link to="/discussions" className="home-btn-secondary">
+                <Users size={16} />
+                Join Community Discussions
+              </Link>
+            </Magnetic>
           </div>
         </div>
       </section>
 
-      {/* Live Metrics Strip */}
+      {/* Kinetic Scroll-Velocity Heritage Ribbon */}
+      <KineticMarquee />
+
+      {/* Animated Live Metrics Strip */}
       <section className="home-stats" aria-label="Archive highlights">
-        <div className="home-container home-stats-grid">
-          <div className="home-stat-item">
-            <span className="home-stat-value">{TRIBES.length}</span>
+        <ScrollReveal variant="stagger" className="home-container home-stats-grid">
+          <div className="home-stat-item" style={{ "--stagger-index": 0 } as CSSProperties}>
+            <span className="home-stat-value">
+              <AnimatedCounter value={TRIBES.length} />
+            </span>
             <span className="home-stat-label">Communities Tracked</span>
           </div>
-          <div className="home-stat-item">
-            <span className="home-stat-value">{CATEGORIES.length}</span>
+          <div className="home-stat-item" style={{ "--stagger-index": 1 } as CSSProperties}>
+            <span className="home-stat-value">
+              <AnimatedCounter value={CATEGORIES.length} />
+            </span>
             <span className="home-stat-label">Cultural Themes</span>
           </div>
-          <div className="home-stat-item">
-            <span className="home-stat-value">{articleCount}</span>
+          <div className="home-stat-item" style={{ "--stagger-index": 2 } as CSSProperties}>
+            <span className="home-stat-value">
+              <AnimatedCounter value={articleCount} />
+            </span>
             <span className="home-stat-label">Curated Records</span>
           </div>
-          <div className="home-stat-item">
-            <span className="home-stat-value">{discussionCount}</span>
+          <div className="home-stat-item" style={{ "--stagger-index": 3 } as CSSProperties}>
+            <span className="home-stat-value">
+              <AnimatedCounter value={discussionCount} />
+            </span>
             <span className="home-stat-label">Active Discussions</span>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
-      {/* Three Pillars */}
+      {/* Three Pillars with Scroll Reveal & Spotlight Cards */}
       <section className="home-section">
         <div className="home-container">
-          <div className="home-section-header">
+          <ScrollReveal className="home-section-header">
             <div>
               <h2>How Capsule Works</h2>
               <p>
@@ -153,11 +217,15 @@ export function HomePage() {
                 intergenerational stewardship.
               </p>
             </div>
-          </div>
+          </ScrollReveal>
 
-          <div className="home-pillars-grid">
-            <article className="home-pillar-card">
-              <div className="home-pillar-icon">
+          <ScrollReveal variant="stagger" className="home-pillars-grid">
+            <article
+              className="home-pillar-card spotlight-card"
+              onMouseMove={handleSpotlight}
+              style={{ "--stagger-index": 0 } as CSSProperties}
+            >
+              <div className="home-pillar-icon fluid-surface">
                 <MessageSquare size={22} />
               </div>
               <h3>Grounded Heritage Chat</h3>
@@ -170,8 +238,12 @@ export function HomePage() {
               </Link>
             </article>
 
-            <article className="home-pillar-card">
-              <div className="home-pillar-icon">
+            <article
+              className="home-pillar-card spotlight-card"
+              onMouseMove={handleSpotlight}
+              style={{ "--stagger-index": 1 } as CSSProperties}
+            >
+              <div className="home-pillar-icon fluid-surface">
                 <BookOpen size={22} />
               </div>
               <h3>Structured Knowledge Archive</h3>
@@ -185,8 +257,12 @@ export function HomePage() {
               </Link>
             </article>
 
-            <article className="home-pillar-card">
-              <div className="home-pillar-icon">
+            <article
+              className="home-pillar-card spotlight-card"
+              onMouseMove={handleSpotlight}
+              style={{ "--stagger-index": 2 } as CSSProperties}
+            >
+              <div className="home-pillar-icon fluid-surface">
                 <ShieldCheck size={22} />
               </div>
               <h3>Community Verification</h3>
@@ -199,14 +275,14 @@ export function HomePage() {
                 View Discussions <ArrowRight size={15} />
               </Link>
             </article>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
       {/* Featured Cultural Records */}
       <section className="home-section home-section-alt">
         <div className="home-container">
-          <div className="home-section-header">
+          <ScrollReveal className="home-section-header">
             <div>
               <h2>Featured Archive Records</h2>
               <p>
@@ -216,11 +292,16 @@ export function HomePage() {
             <Link to="/explore" className="home-view-all">
               View all records <ArrowRight size={15} />
             </Link>
-          </div>
+          </ScrollReveal>
 
-          <div className="home-featured-grid">
-            {featuredArticles.map((article) => (
-              <article key={article.id} className="home-record-card">
+          <ScrollReveal variant="stagger" className="home-featured-grid">
+            {featuredArticles.map((article, idx) => (
+              <article
+                key={article.id}
+                className="home-record-card spotlight-card"
+                onMouseMove={handleSpotlight}
+                style={{ "--stagger-index": idx } as CSSProperties}
+              >
                 <div className="home-record-top">
                   <div className="home-record-badges">
                     <span className="badge">{article.tribe}</span>
@@ -263,40 +344,48 @@ export function HomePage() {
                 </div>
               </article>
             ))}
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
       {/* Communities & Themes Coverage */}
       <section className="home-section">
         <div className="home-container">
-          <div className="home-communities-box">
-            <div className="home-communities-copy">
-              <h2>Growing Across Kenyan Communities</h2>
-              <p>
-                Capsule starts with core Bantu heritage themes—from creation
-                narratives and greetings to marriage and initiation rites—and
-                expands through verified contributor submissions.
-              </p>
-            </div>
+          <ScrollReveal>
+            <div
+              className="home-communities-box spotlight-card"
+              onMouseMove={handleSpotlight}
+            >
+              <div className="home-communities-copy">
+                <h2>Growing Across Kenyan Communities</h2>
+                <p>
+                  Capsule starts with core Bantu heritage themes—from creation
+                  narratives and greetings to marriage and initiation rites—and
+                  expands through verified contributor submissions.
+                </p>
+              </div>
 
-            <div className="home-tag-groups">
-              <div className="home-tag-row">
-                {TRIBES.map((tribe) => (
-                  <span key={tribe} className="badge">
-                    {tribe}
-                  </span>
-                ))}
-              </div>
-              <div className="home-tag-row">
-                {CATEGORIES.map((category) => (
-                  <span key={category} className="badge badge-accent">
-                    {category}
-                  </span>
-                ))}
+              <div className="home-tag-groups">
+                <div className="home-tag-row">
+                  {TRIBES.map((tribe) => (
+                    <span key={tribe} className="badge fluid-surface">
+                      {tribe}
+                    </span>
+                  ))}
+                </div>
+                <div className="home-tag-row">
+                  {CATEGORIES.map((category) => (
+                    <span
+                      key={category}
+                      className="badge badge-accent fluid-surface"
+                    >
+                      {category}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 

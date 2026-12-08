@@ -1,0 +1,313 @@
+/* Hidden SVG Filter Definitions */
+.svg-filter-defs {
+    position: fixed;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+  
+  /* Navbar Scroll Progress Hairline */
+  .scroll-progress-track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: transparent;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  
+  .scroll-progress-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      var(--color-primary),
+      #d97736,
+      var(--color-accent)
+    );
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
+  }
+  
+  /* Custom Spring Cursor Aura (Desktop Fine Pointers Only) */
+  .cursor-dot,
+  .cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    border-radius: 50%;
+    will-change: transform;
+    opacity: 0;
+    transition: opacity 250ms ease;
+  }
+  
+  .cursor-aura-active .cursor-dot,
+  .cursor-aura-active .cursor-ring {
+    opacity: 1;
+  }
+  
+  .cursor-dot {
+    width: 7px;
+    height: 7px;
+    margin-left: -3.5px;
+    margin-top: -3.5px;
+    background-color: var(--color-primary);
+  }
+  
+  .cursor-ring {
+    width: 34px;
+    height: 34px;
+    margin-left: -17px;
+    margin-top: -17px;
+    border: 1.5px solid rgba(166, 75, 42, 0.45);
+    background-color: rgba(166, 75, 42, 0.04);
+    transition:
+      width 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      height 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      margin 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 220ms ease,
+      background-color 220ms ease,
+      opacity 250ms ease;
+  }
+  
+  .cursor-ring.is-hovering {
+    width: 52px;
+    height: 52px;
+    margin-left: -26px;
+    margin-top: -26px;
+    border-color: var(--color-primary);
+    background-color: rgba(166, 75, 42, 0.1);
+  }
+  
+  @media (pointer: coarse), (prefers-reduced-motion: reduce) {
+    .cursor-dot,
+    .cursor-ring {
+      display: none !important;
+    }
+  }
+  
+  /* Multi-Layer Hero Stage (WebGL + Particles + Parallax + Fluid Distortion) */
+  .hero-stage {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  
+  .hero-webgl-canvas,
+  .hero-particle-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  
+  .hero-webgl-canvas {
+    z-index: -3;
+    opacity: 0.9;
+  }
+  
+  .hero-particle-canvas {
+    z-index: -2;
+  }
+  
+  .hero-parallax-layer {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: -1;
+    will-change: transform;
+  }
+  
+  .heritage-crest-svg {
+    width: min(760px, 92vw);
+    height: auto;
+    opacity: 0.24;
+    filter: url(#capsule-fluid-warp);
+    animation: slow-orbit 48s linear infinite;
+  }
+  
+  @keyframes slow-orbit {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
+  /* Kinetic Typography: Masked Staggered Headline */
+  .kinetic-headline {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.28em;
+  }
+  
+  .kinetic-word-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-bottom: 0.08em;
+  }
+  
+  .kinetic-word {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(115%) rotate(2.5deg);
+    animation: word-rise 780ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: calc(var(--word-index, 0) * 65ms + 80ms);
+  }
+  
+  @keyframes word-rise {
+    to {
+      opacity: 1;
+      transform: translateY(0) rotate(0deg);
+    }
+  }
+  
+  /* Kinetic Typography: Scroll-Velocity Heritage Ribbon */
+  .kinetic-ribbon {
+    position: relative;
+    overflow: hidden;
+    padding: 0.9rem 0;
+    background-color: var(--color-surface-muted);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    user-select: none;
+  }
+  
+  .kinetic-ribbon-track {
+    display: flex;
+    width: max-content;
+    gap: 2.25rem;
+    will-change: transform;
+    animation: ribbon-scroll 34s linear infinite;
+  }
+  
+  .kinetic-ribbon:hover .kinetic-ribbon-track {
+    animation-play-state: paused;
+  }
+  
+  .kinetic-ribbon-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+  }
+  
+  .kinetic-ribbon-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+  }
+  
+  @keyframes ribbon-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  
+  /* Scroll-Triggered Transitions */
+  .reveal-block {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+    transition:
+      opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  
+  .reveal-block.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  
+  .reveal-stagger > * {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 640ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--stagger-index, 0) * 90ms);
+  }
+  
+  .reveal-stagger.is-visible > * {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  /* Cursor-Reactive Spotlight Cards */
+  .spotlight-card {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .spotlight-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      380px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(166, 75, 42, 0.12),
+      rgba(47, 93, 80, 0.05) 45%,
+      transparent 72%
+    );
+    transition: opacity 280ms ease;
+  }
+  
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
+  
+  /* Fluid Surface Hover Ripple */
+  .fluid-surface {
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  
+  .fluid-surface:hover {
+    filter: url(#capsule-fluid-warp);
+  }
+  
+  /* Magnetic Wrapper */
+  .magnetic-wrap {
+    display: inline-flex;
+    will-change: transform;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  
+  /* Accessibility: Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .kinetic-word,
+    .reveal-block,
+    .reveal-stagger > * {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+      transition: none !important;
+    }
+  
+    .kinetic-ribbon-track,
+    .heritage-crest-svg {
+      animation: none !important;
+    }
+  }

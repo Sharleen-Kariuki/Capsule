@@ -21,11 +21,13 @@ import {
   getDiscussions,
 } from "../../services/mockApi";
 import type { CulturalArticle, DiscussionThread } from "../../types/capsule";
+import { useCardSpotlight } from "../../../hooks/useMotionPrimitives";
 import { NewThreadModal } from "./NewThreadModal";
 import "./DiscussionsPage.css";
 
 export function DiscussionsPage() {
   const navigate = useNavigate();
+  const handleSpotlight = useCardSpotlight();
 
   const [threads, setThreads] = useState<DiscussionThread[]>([]);
   const [articles, setArticles] = useState<CulturalArticle[]>([]);
@@ -203,7 +205,10 @@ export function DiscussionsPage() {
                 <button
                   key={thread.id}
                   type="button"
-                  className={`thread-card ${isSelected ? "active" : ""}`}
+                  className={`thread-card spotlight-card ${
+                    isSelected ? "active" : ""
+                  }`}
+                  onMouseMove={handleSpotlight}
                   onClick={() => setSelectedThreadId(thread.id)}
                 >
                   <span className="thread-card-article">
@@ -273,7 +278,12 @@ export function DiscussionsPage() {
                 </h3>
 
                 {activeThread.replies.length === 0 ? (
-                  <p style={{ color: "var(--color-text-muted)", fontSize: "0.9rem" }}>
+                  <p
+                    style={{
+                      color: "var(--color-text-muted)",
+                      fontSize: "0.9rem",
+                    }}
+                  >
                     No replies yet. Be the first to contribute regional insight.
                   </p>
                 ) : (

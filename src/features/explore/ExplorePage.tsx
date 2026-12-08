@@ -1,6 +1,5 @@
-// Handles tribe/category filtering through getArticles(), live keyword search, record cards and pre-filled prompt routing to ChatPage.
-
 import { useEffect, useMemo, useState } from "react";
+import type { CSSProperties } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   BookOpen,
@@ -10,11 +9,14 @@ import {
 } from "lucide-react";
 import { CATEGORIES, TRIBES, getArticles } from "../../services/mockApi";
 import type { CulturalArticle } from "../../types/capsule";
+import { useCardSpotlight } from "../../../hooks/useMotionPrimitives";
+import { ScrollReveal } from "../../components/effects/ScrollReveal";
 import { ArticleModal } from "./ArticleModal";
 import "./ExplorePage.css";
 
 export function ExplorePage() {
   const navigate = useNavigate();
+  const handleSpotlight = useCardSpotlight();
 
   const [articles, setArticles] = useState<CulturalArticle[]>([]);
   const [selectedTribe, setSelectedTribe] = useState<string>("All");
@@ -179,9 +181,14 @@ export function ExplorePage() {
           </button>
         </div>
       ) : (
-        <section className="article-grid">
-          {filteredArticles.map((article) => (
-            <article key={article.id} className="article-card">
+        <ScrollReveal variant="stagger" className="article-grid">
+          {filteredArticles.map((article, idx) => (
+            <article
+              key={article.id}
+              className="article-card spotlight-card"
+              onMouseMove={handleSpotlight}
+              style={{ "--stagger-index": idx } as CSSProperties}
+            >
               <div className="article-card-top">
                 <div className="article-badges">
                   <span className="badge">{article.tribe}</span>
@@ -223,7 +230,7 @@ export function ExplorePage() {
               </div>
             </article>
           ))}
-        </section>
+        </ScrollReveal>
       )}
 
       {activeArticle && (

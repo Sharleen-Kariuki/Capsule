@@ -8,10 +8,15 @@ import { ChatPage } from "./features/chat/ChatPage";
 import { ExplorePage } from "./features/explore/ExplorePage";
 import { DiscussionsPage } from "./features/discussions/DiscussionsPage";
 import { AdminPage } from "./features/admin/AdminPage";
+import { FluidDistortionDefs } from "./components/effects/FluidDistortionDefs";
+import { CursorAura } from "./components/effects/CursorAura";
 
 export default function App() {
   return (
     <AuthProvider>
+      <FluidDistortionDefs />
+      <CursorAura />
+      
         <Navbar />
         <Routes>
           <Route path="/" element={<HomePage />} />

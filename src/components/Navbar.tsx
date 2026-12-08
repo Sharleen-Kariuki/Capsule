@@ -1,11 +1,13 @@
 import { NavLink, Link, useNavigate } from "react-router-dom";
 import { Compass, LogIn, LogOut, Shield } from "lucide-react";
 import { useAuth } from "../features/auth/AuthContext";
+import {useScrollMetrics} from "../../hooks/useMotionPrimitives"
 import "./Navbar.css";
 
 export function Navbar() {
   const { user, role, isAuthenticated, logout } = useAuth();
   const navigate = useNavigate();
+  const { progress } = useScrollMetrics();
 
   const canAccessAdmin = role === "admin" || role === "contributor";
 
@@ -84,6 +86,10 @@ export function Navbar() {
             </>
           )}
         </div>
+      </div>
+
+      <div className="scroll-progress-track" aria-hidden="true">
+        <div className="scroll-progress-fill" style={{ transform: `scaleX(${progress})`}}/>
       </div>
     </header>
   );
